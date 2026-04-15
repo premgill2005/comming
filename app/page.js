@@ -1,103 +1,143 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 export default function ComingSoon() {
-  const [email, setEmail] = useState("");
+  const [dots, setDots] = useState("");
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setDots((prev) => (prev.length < 3 ? prev + "." : ""));
+    }, 500);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#FFFBF5] font-sans selection:bg-orange-200 text-zinc-900 overflow-x-hidden">
-      {/* Decorative Background Elements */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-orange-200/40 blur-[120px] rounded-full animate-pulse" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-rose-200/40 blur-[120px] rounded-full animate-pulse delay-700" />
+    <div className="min-h-screen bg-[#000000] text-[#FFFFFF] font-sans selection:bg-[#34D399] selection:text-[#000000]">
+      <main className="grid min-h-screen grid-cols-1 md:grid-cols-2">
+        {/* Left Section: Content */}
+        <div className="flex flex-col justify-center gap-10 p-12 lg:p-24 md:p-16 animate-fadeIn">
+          <div className="w-fit animate-slideDown">
+            <Image
+              src="/logo.svg"
+              alt="Logo"
+              width={64}
+              height={64}
+              className="dark:invert"
+            />
+          </div>
 
-      <main className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6 py-12 text-center lg:px-20">
-        
-        {/* Logo/Brand Name */}
-        <div className="mb-8 animate-fade-in">
-          <span className="text-sm font-bold tracking-[0.3em] uppercase text-rose-500">
-            Arriving Summer 2026
-          </span>
-          <h1 className="mt-4 text-5xl md:text-7xl font-serif font-extrabold tracking-tight text-zinc-900">
-            Prem Artistry<span className="text-orange-500">.</span>
-          </h1>
+          <div className="flex flex-col gap-6 animate-slideUp">
+            <h1 className="text-5xl lg:text-7xl font-light leading-tight tracking-tight">
+              Discover the Art of Creation with{" "}
+              <span className="font-semibold text-[#10B981]">CanvasCraft</span>
+            </h1>
+
+            <p className="max-w-xl text-lg lg:text-xl font-light leading-relaxed text-[#D1D5DB]">
+              A space where creativity meets expression. CanvasCraft is your
+              upcoming hub for paintings, tutorials, and artistic inspiration.
+              Whether you're a beginner or a pro, get ready to explore colors
+              like never before.
+            </p>
+          </div>
+
+          <button className="flex w-fit items-center gap-3 rounded-full border border-[#D1D5DB]/30 bg-white/5 p-4 py-3 text-sm font-medium backdrop-blur-sm transition-all hover:bg-white/10 active:scale-95 animate-pulseSlow">
+            Coming Soon{dots}
+            <svg
+              className="h-4 w-4 text-[#D1D5DB]/60"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </button>
         </div>
 
-        {/* Hero Section / Curiosity Gap */}
-        <div className="max-w-2xl mx-auto space-y-6">
-          <p className="text-lg md:text-xl leading-relaxed text-zinc-600 font-medium">
-            Where every brushstroke tells a story. We’re hand-curating an exclusive collection 
-            of original oil paintings and modern masterpieces designed to breathe soul into your space.
-          </p>
-          
-          <div className="inline-block px-4 py-2 bg-orange-100 rounded-full border border-orange-200 text-orange-700 text-sm font-semibold">
-            ✨ Only 50 Limited-Edition Prints available on Launch Day
+        {/* Right Section: Animated Object */}
+        <div className="relative flex min-h-[50vh] flex-col items-center justify-center p-12 md:min-h-screen">
+          <div className="relative h-full w-full">
+            <div className="absolute inset-0 z-10 scale-[1.2] opacity-80 mix-blend-screen animate-flow">
+              <Image
+                src="/animated-object.webp"
+                alt="Animated Object"
+                fill
+                className="object-contain animate-zoom"
+                priority
+              />
+            </div>
           </div>
         </div>
-
-        {/* Teaser Gallery Section */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-16 mb-12 w-full max-w-4xl">
-          {[1, 2, 3].map((i) => (
-            <div 
-              key={i} 
-              className={`relative h-48 md:h-64 rounded-2xl overflow-hidden shadow-xl transform transition-transform hover:scale-105 duration-500 ${
-                i === 2 ? "mt-8" : ""
-              }`}
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-              <div className="absolute inset-0 flex items-center justify-center backdrop-blur-[2px]">
-                <span className="text-white font-serif italic text-sm md:text-lg">Preview 0{i}</span>
-              </div>
-              {/* Note: Replace with your actual painting images in public/ folder */}
-              <div className={`w-full h-full bg-gradient-to-br ${
-                i === 1 ? "from-orange-300 to-rose-300" : 
-                i === 2 ? "from-blue-300 to-emerald-300" : 
-                "from-purple-300 to-pink-300"
-              }`} />
-            </div>
-          ))}
-        </div>
-
-        {/* Waitlist Form */}
-        <div className="w-full max-w-md p-1 bg-gradient-to-r from-orange-400 via-rose-400 to-purple-400 rounded-2xl shadow-2xl">
-          <form 
-            onSubmit={(e) => e.preventDefault()}
-            className="flex flex-col sm:flex-row gap-2 p-2 bg-white rounded-[14px]"
-          >
-            <input
-              type="email"
-              placeholder="Your email address"
-              className="flex-1 px-6 py-3 text-zinc-900 placeholder:text-zinc-400 focus:outline-none bg-transparent"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-            <button className="px-8 py-3 bg-zinc-900 text-white font-bold rounded-xl hover:bg-orange-500 transition-all duration-300 active:scale-95">
-              Get Early Access
-            </button>
-          </form>
-        </div>
-
-        <p className="mt-6 text-sm text-zinc-400 italic">
-          Join 400+ art lovers already on the private list.
-        </p>
-
-        {/* Footer Socials */}
-        <footer className="mt-auto pt-16 flex gap-8 text-zinc-400 font-medium">
-          <a href="#" className="hover:text-orange-500 transition-colors">Instagram</a>
-          <a href="#" className="hover:text-rose-500 transition-colors">Pinterest</a>
-          <a href="#" className="hover:text-zinc-900 transition-colors">Contact</a>
-        </footer>
       </main>
 
       <style jsx global>{`
-        @keyframes fade-in {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
+        @keyframes flow {
+          0%, 100% {
+            transform: scale(1.15) translateY(-2%) rotate(0deg);
+            filter: hue-rotate(0deg);
+          }
+          50% {
+            transform: scale(1.2) translateY(2%) rotate(5deg);
+            filter: hue-rotate(15deg);
+          }
         }
-        .animate-fade-in {
-          animation: fade-in 1s ease-out forwards;
+
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+          from { transform: translateY(40px); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideDown {
+          from { transform: translateY(-40px); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes zoom {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.08); }
+        }
+
+        @keyframes pulseSlow {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.6; }
+        }
+
+        .animate-flow {
+          animation: flow 15s ease-in-out infinite;
+        }
+
+        .animate-fadeIn {
+          animation: fadeIn 1.2s ease-in-out;
+        }
+
+        .animate-slideUp {
+          animation: slideUp 1s ease-out;
+        }
+
+        .animate-slideDown {
+          animation: slideDown 1s ease-out;
+        }
+
+        .animate-zoom {
+          animation: zoom 6s ease-in-out infinite;
+        }
+
+        .animate-pulseSlow {
+          animation: pulseSlow 2s ease-in-out infinite;
+        }
+
+        html {
+          scroll-behavior: smooth;
         }
       `}</style>
     </div>
